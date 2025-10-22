@@ -1,0 +1,14 @@
+{
+  "slug": "rfi",
+  "name": "Advanced RFI",
+  "version": "1.4.0",
+  "description": "Advanced RFI (multi-approver, SLA, audit, watchers) + rich attachments (multi-file, categories, versions), approval reasons, related RFIs. Auto-migrations, root-path includes.",
+  "migrations": [
+    "migrations/001_init.sql",
+    "migrations/002_upgrade_attachments.sql",
+    "migrations/003_approvals_audit.sql",
+    "migrations/004_rfi_attachments_plus.sql",
+    "migrations/005_rfi_workflow_plus.sql",
+    "migrations/006_rfi_links.sql"
+  ]
+}

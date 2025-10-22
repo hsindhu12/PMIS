@@ -1,0 +1,7 @@
+
+ALTER TABLE backup_job
+  ADD COLUMN IF NOT EXISTS storage_path VARCHAR(300) NULL,
+  ADD COLUMN IF NOT EXISTS keep_days INT NULL,
+  ADD COLUMN IF NOT EXISTS notify_email VARCHAR(200) NULL,
+  ADD COLUMN IF NOT EXISTS full_site TINYINT(1) NOT NULL DEFAULT 0;
+CREATE INDEX IF NOT EXISTS idx_backup_job_status ON backup_job(status);

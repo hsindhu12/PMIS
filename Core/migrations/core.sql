@@ -1,0 +1,99 @@
+CREATE TABLE IF NOT EXISTS companies (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(190) NOT NULL,
+  gst VARCHAR(20), cin VARCHAR(30), address TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL
+);
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  company_id INT NULL,
+  name VARCHAR(190) NOT NULL,
+  email VARCHAR(190) UNIQUE NOT NULL,
+  phone VARCHAR(30) NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(50) NOT NULL DEFAULT 'member',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL
+);
+
+CREATE TABLE IF NOT EXISTS roles (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  role_key VARCHAR(50) UNIQUE NOT NULL,
+  label VARCHAR(100) NOT NULL,
+  capabilities JSON NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL
+);
+
+CREATE TABLE IF NOT EXISTS projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  company_id INT NOT NULL,
+  code VARCHAR(50) UNIQUE,
+  name VARCHAR(190) NOT NULL,
+  location VARCHAR(190),
+  start_date DATE NULL,
+  end_date DATE NULL,
+  status ENUM('planning','active','on_hold','closed') DEFAULT 'planning',
+  budget DECIMAL(18,2) DEFAULT 0,
+  govt_view TINYINT(1) DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL
+);
+
+CREATE TABLE IF NOT EXISTS project_user (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  project_id INT NOT NULL,
+  user_id INT NOT NULL,
+  role VARCHAR(50) DEFAULT 'member',
+  feature_mask JSON NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL,
+  UNIQUE KEY uq_pu (project_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS modules (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(100) UNIQUE NOT NULL,
+  name VARCHAR(190) NOT NULL,
+  version VARCHAR(20) NOT NULL,
+  enabled_global TINYINT(1) DEFAULT 0,
+  description TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS project_modules (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  project_id INT NOT NULL,
+  module_id INT NOT NULL,
+  enabled TINYINT(1) DEFAULT 1,
+  config_json JSON NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_pm (project_id, module_id)
+);
+
+CREATE TABLE IF NOT EXISTS files (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  project_id INT NULL,
+  module_slug VARCHAR(100) NULL,
+  path VARCHAR(255) NOT NULL,
+  sha256 CHAR(64) NOT NULL,
+  mime VARCHAR(100) NULL,
+  size BIGINT NULL,
+  uploaded_by INT NULL,
+  meta_json JSON NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  actor_user_id INT NULL,
+  action VARCHAR(100) NOT NULL,
+  entity_type VARCHAR(100) NULL,
+  entity_id BIGINT NULL,
+  payload_json JSON NULL,
+  ip VARCHAR(45) NULL,
+  ua VARCHAR(255) NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

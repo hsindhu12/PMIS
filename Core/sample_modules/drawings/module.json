@@ -1,0 +1,9 @@
+{
+  "slug": "drawings",
+  "name": "Drawings",
+  "version": "1.0.0",
+  "description": "Drawing register & revisions",
+  "migrations": [
+    "migrations/001_init.sql"
+  ]
+}

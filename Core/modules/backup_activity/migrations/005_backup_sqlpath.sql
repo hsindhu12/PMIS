@@ -1,0 +1,2 @@
+ALTER TABLE backup_run
+  ADD COLUMN IF NOT EXISTS sql_path VARCHAR(500) NULL;

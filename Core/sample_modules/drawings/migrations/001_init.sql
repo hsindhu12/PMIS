@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS drawings (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  project_id INT NOT NULL,
+  number VARCHAR(100) NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  discipline VARCHAR(16) DEFAULT 'OTH',
+  status VARCHAR(16) DEFAULT 'WIP',
+  current_revision_id BIGINT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS drawing_revisions (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  drawing_id BIGINT NOT NULL,
+  revision_code VARCHAR(10) NOT NULL,
+  file_id BIGINT NULL,
+  issued_date DATE NULL,
+  notes TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

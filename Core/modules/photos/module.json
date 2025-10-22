@@ -1,0 +1,17 @@
+{
+  "slug": "photos",
+  "name": "Progress Photos (Advanced)",
+  "version": "1.1.1",
+  "sidebar": true,
+  "nav": {
+    "label": "Progress Photos",
+    "path": "/modules/photos/ui/index.php"
+  },
+  "migrations": [
+    "migrations/001_photos.sql",
+    "migrations/002_tags.sql",
+    "migrations/003_photos_gps_ist.sql",
+    "migrations/004_upload_location_name.sql",
+    "migrations/005_geo_cache.sql"
+  ]
+}
